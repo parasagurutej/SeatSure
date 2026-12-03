@@ -39,6 +39,21 @@ SeatSure is a web-based event seat booking application built to manage event reg
 
 ## Project Structure
 
+
+
+
+
+SeatSure/
+├── backend/
+├── frontend/
+├── tests/
+├── docs/
+├── concurrency_test.py
+├── .gitignore
+├── README.md
+└── PROMPTS.md
+
+
 ```text
 SeatSure/
 │
@@ -64,59 +79,72 @@ SeatSure/
 │
 ├── docs/
 ├── concurrency_test.py
-├── .env
 ├── .gitignore
 ├── README.md
 └── PROMPTS.md
 
 
+
+
 ## Installation and Setup
+
 ### 1. Clone the repository
 
-git clone YOUR_GITHUB_REPOSITORY_URL
+```bash
+git clone https://github.com/parasagurutej/SeatSure.git
 cd SeatSure
+```
 
-###2. Create a virtual environment
+### 2. Create a virtual environment
+
+```bash
 python -m venv .venv
+```
 
-###3. Activate the environment (Windows PowerShell)
+### 3. Activate the environment (Windows PowerShell)
+
+```powershell
 .venv\Scripts\Activate.ps1
+```
 
-###4. Install dependencies
-pip install fastapi uvicorn sqlalchemy pg8000 python-jose PyJWT pwdlib[argon2] python-multipart python-dotenv pytest httpx
+### 4. Install dependencies
 
+```bash
+pip install fastapi uvicorn sqlalchemy pg8000 python-jose PyJWT "pwdlib[argon2]" python-multipart python-dotenv pytest httpx
+```
 
-###5. Configure environment variables
-Create a .env file in the project root and configure:
+### 5. Configure environment variables
+
+Create a `.env` file in the project root and configure your own PostgreSQL connection URL and JWT secret:
+
+```env
 DATABASE_URL=your_postgresql_connection_url
 JWT_SECRET_KEY=your_secure_random_secret
+```
 
+Use your own PostgreSQL credentials and a strong random JWT secret. Never upload `.env` to GitHub.
 
+### 6. Start the backend
 
-##Use your own PostgreSQL credentials and a strong random JWT secret. Never upload .env to GitHub.
-
-
-
-###6. Start the backend
+```bash
 python -m uvicorn backend.main:app --reload
+```
 
+Backend API: http://127.0.0.1:8000
 
-###Backend API:
+API documentation: http://127.0.0.1:8000/docs
 
-http://127.0.0.1:8000
+### 7. Open the frontend
 
-API documentation:
+Open `frontend/index.html` in your browser.
 
-http://127.0.0.1:8000/docs
+## Running Tests
 
-
-
-###7. Open the frontend
-Open frontend/index.html in your browser.
-Running Tests
 Run:
-python -m pytest tests/test_api.py -v
 
+```bash
+python -m pytest tests/test_api.py -v
+```
 
 
 ## Core Booking Workflow
