@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details | SeatSure</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">S</span>
+            SeatSure
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#events">Explore Events</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="bookings.html">My Bookings</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="btn btn-outline" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <main class="event-details-container">
+
+        <a href="index.html#events" class="back-link">← Back to Events</a>
+
+        <section class="event-details-card">
+
+            <div class="event-details-banner">
+                <span id="event-symbol">🎟️</span>
+            </div>
+
+            <div class="event-details-content">
+
+                <span class="eyebrow">EVENT DETAILS</span>
+
+                <h1 id="event-name">Loading event...</h1>
+
+                <p id="event-description">
+                    Please wait while we load event information.
+                </p>
+
+                <div class="event-seat-info">
+                    <div>
+                        <span class="detail-label">Total Capacity</span>
+                        <h3 id="event-capacity">--</h3>
+                    </div>
+
+                    <div>
+                        <span class="detail-label">Available Seats</span>
+                        <h3 id="event-available">--</h3>
+                    </div>
+                </div>
+
+                <div class="booking-panel">
+
+                    <h2>Reserve Your Seats</h2>
+                    <p>Select how many seats you want to reserve.</p>
+
+                    <label for="seat-quantity">Number of Seats</label>
+
+                    <input
+                        type="number"
+                        id="seat-quantity"
+                        min="1"
+                        max="10"
+                        value="1"
+                    >
+
+                    <button
+                        id="hold-button"
+                        class="btn btn-primary"
+                        onclick="createSeatHold()"
+                    >
+                        Hold Seats
+                    </button>
+
+                    <div id="event-message" class="auth-message"></div>
+
+                    <div id="hold-details" class="hold-details" hidden>
+                        <p id="hold-timer"></p>
+
+                        <button
+                            id="confirm-button"
+                            class="btn btn-primary"
+                            onclick="confirmSeatBooking()"
+                        >
+                            Confirm Booking
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">S</span>
+            SeatSure
+        </a>
+        <p>Smart Event Booking and Capacity Management System.</p>
+        <p class="copyright">© 2026 SeatSure. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

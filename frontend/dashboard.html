@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | SeatSure</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">S</span>
+            SeatSure
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#events">Explore Events</a>
+            <a href="bookings.html">My Bookings</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="btn btn-outline" onclick="logout()">
+                Logout
+            </button>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-welcome">
+            <div>
+                <span class="eyebrow">YOUR PERSONAL SPACE</span>
+                <h1>Welcome back, <span id="user-name">User</span>!</h1>
+                <p>Manage your events and reservations from one place.</p>
+            </div>
+
+            <a href="index.html#events" class="btn btn-primary">
+                Explore Events →
+            </a>
+        </section>
+
+        <section class="dashboard-stats">
+
+            <article class="dashboard-stat-card">
+                <span class="stat-icon">🎟️</span>
+                <p>Total Bookings</p>
+                <h2 id="total-bookings">0</h2>
+            </article>
+
+            <article class="dashboard-stat-card">
+                <span class="stat-icon">✓</span>
+                <p>Confirmed Bookings</p>
+                <h2 id="confirmed-bookings">0</h2>
+            </article>
+
+            <article class="dashboard-stat-card">
+                <span class="stat-icon">◷</span>
+                <p>Cancelled Bookings</p>
+                <h2 id="cancelled-bookings">0</h2>
+            </article>
+
+        </section>
+
+        <section class="dashboard-content">
+
+            <div class="dashboard-section-heading">
+                <div>
+                    <h2>Recent Bookings</h2>
+                    <p>View your latest reservation activity.</p>
+                </div>
+
+                <a href="bookings.html">View All →</a>
+            </div>
+
+            <div id="dashboard-bookings" class="dashboard-bookings">
+                <p class="loading-message">Loading your bookings...</p>
+            </div>
+
+        </section>
+
+        <section class="dashboard-explore">
+            <div>
+                <h2>Ready for your next experience?</h2>
+                <p>Discover events and reserve your seats with SeatSure.</p>
+            </div>
+
+            <a href="index.html#events" class="btn btn-primary">
+                Browse Events
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">S</span>
+            SeatSure
+        </a>
+        <p>Smart Event Booking and Capacity Management System.</p>
+        <p class="copyright">© 2026 SeatSure. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

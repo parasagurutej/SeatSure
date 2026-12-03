@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings | SeatSure</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">S</span>
+            SeatSure
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#events">Explore Events</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="bookings.html">My Bookings</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="btn btn-outline" onclick="logout()">
+                Logout
+            </button>
+        </div>
+    </header>
+
+    <main class="bookings-container">
+
+        <section class="bookings-heading">
+            <div>
+                <span class="eyebrow">YOUR RESERVATIONS</span>
+                <h1>My Bookings</h1>
+                <p>View and manage all your event reservations.</p>
+            </div>
+
+            <a href="index.html#events" class="btn btn-primary">
+                Explore Events →
+            </a>
+        </section>
+
+        <section class="bookings-summary">
+            <div>
+                <span>Total Bookings</span>
+                <h2 id="bookings-total">0</h2>
+            </div>
+
+            <div>
+                <span>Confirmed</span>
+                <h2 id="bookings-confirmed">0</h2>
+            </div>
+
+            <div>
+                <span>Cancelled</span>
+                <h2 id="bookings-cancelled">0</h2>
+            </div>
+        </section>
+
+        <section class="bookings-list-section">
+
+            <div class="bookings-list-heading">
+                <h2>Booking History</h2>
+                <span id="booking-count">Loading...</span>
+            </div>
+
+            <div id="bookings-list">
+                <p class="loading-message">Loading your bookings...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">S</span>
+            SeatSure
+        </a>
+        <p>Smart Event Booking and Capacity Management System.</p>
+        <p class="copyright">© 2026 SeatSure. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
