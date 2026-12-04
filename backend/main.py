@@ -530,50 +530,54 @@ def cancel_booking(
         "status": booking.status,
     }
 
-async def expire_holds_loop():
-    """Automatically release seats from expired temporary holds."""
+def expire_holds_once():
+    """Release seats from expired temporary holds."""
 
-    while True:
-        db = SessionLocal()
+    db = SessionLocal()
 
-        try:
-            current_time = datetime.now(timezone.utc)
+    try:
+        current_time = datetime.now(timezone.utc)
 
-            expired_holds = (
-                db.query(Hold)
-                .filter(
-                    Hold.status == "active",
-                    Hold.expires_at <= current_time,
-                )
-                .with_for_update(skip_locked=True)
-                .all()
+        expired_holds = (
+            db.query(Hold)
+            .filter(
+                Hold.status == "active",
+                Hold.expires_at <= current_time,
+            )
+            .with_for_update(skip_locked=True)
+            .all()
+        )
+
+        for hold in expired_holds:
+            event = (
+                db.query(Event)
+                .filter(Event.id == hold.event_id)
+                .with_for_update()
+                .first()
             )
 
-            for hold in expired_holds:
-                event = (
-                    db.query(Event)
-                    .filter(Event.id == hold.event_id)
-                    .with_for_update()
-                    .first()
+            if event:
+                event.reserved_seats = max(
+                    0, event.reserved_seats - hold.quantity
                 )
 
-                if event:
-                    event.reserved_seats = max(
-                        0,
-                        event.reserved_seats - hold.quantity,
-                    )
+            hold.status = "expired"
 
-                hold.status = "expired"
+        db.commit()
 
-            db.commit()
+    except Exception as error:
+        db.rollback()
+        print(f"Hold expiry worker error: {error}")
 
-        except Exception as error:
-            db.rollback()
-            print(f"Hold expiry worker error: {error}")
+    finally:
+        db.close()
 
-        finally:
-            db.close()
 
+async def expire_holds_loop():
+    """Run database cleanup without blocking FastAPI."""
+
+    while True:
+        await asyncio.to_thread(expire_holds_once)
         await asyncio.sleep(15)
 
 
